@@ -204,4 +204,8 @@ def reset_audit_state() -> None:
     _access_events_enabled = False
     _execution_events_enabled = False
     _initialized = False
+    # Close handlers before clearing so file handles (e.g. RotatingFileHandler)
+    # are released — otherwise the open audit.jsonl blocks temp-dir cleanup on Windows.
+    for handler in _audit_logger.handlers:
+        handler.close()
     _audit_logger.handlers.clear()

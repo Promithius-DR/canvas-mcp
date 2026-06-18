@@ -208,6 +208,9 @@ class TestAuditFileHandling:
                         content = f.read()
                     assert "data_access" in content
                 finally:
+                    # Close file handlers before TemporaryDirectory cleanup,
+                    # otherwise the open audit.jsonl blocks rmtree on Windows.
+                    reset_audit_state()
                     cfg_mod._config = old
 
     def test_audit_file_rotation_config(self):
@@ -239,6 +242,9 @@ class TestAuditFileHandling:
                     assert handler.maxBytes == 10 * 1024 * 1024
                     assert handler.backupCount == 5
                 finally:
+                    # Close file handlers before TemporaryDirectory cleanup,
+                    # otherwise the open audit.jsonl blocks rmtree on Windows.
+                    reset_audit_state()
                     cfg_mod._config = old
 
 

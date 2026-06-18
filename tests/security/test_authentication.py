@@ -118,7 +118,7 @@ class TestAPITokenSecurity:
         gitignore_path = Path(".gitignore")
 
         if gitignore_path.exists():
-            gitignore_content = gitignore_path.read_text()
+            gitignore_content = gitignore_path.read_text(encoding="utf-8")
 
             # Verify .env is ignored
             assert ".env" in gitignore_content or "*.env" in gitignore_content
@@ -132,7 +132,7 @@ class TestAPITokenSecurity:
         token_pattern = re.compile(r'["\'][\w-]{30,}["\']')
 
         for py_file in source_dir.rglob("*.py"):
-            content = py_file.read_text()
+            content = py_file.read_text(encoding="utf-8")
 
             # Skip comments and docstrings (simple approach)
             lines = content.split('\n')
