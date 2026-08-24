@@ -406,6 +406,10 @@ def test_acceptance_replay_real_history():
     )
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="hook test assumes a POSIX bash with git on /usr/bin:/bin",
+)
 def test_hook_is_executable_and_rejects_the_incident(tmp_path):
     """End-to-end: the hook script itself, not just the Python behind it."""
     hook = REPO_ROOT / ".githooks" / "commit-msg"

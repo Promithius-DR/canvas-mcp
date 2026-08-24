@@ -15,6 +15,7 @@ that keeps a Canvas-controlled filename from clobbering an existing file.
 """
 
 import os
+import sys
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -257,6 +258,10 @@ class TestUploadRefusedOverHttp:
 class TestDownloadPermissions:
     """Downloads land owner-only; the bytes come from a third party."""
 
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="POSIX file modes are not meaningful on Windows (chmod only toggles read-only)",
+    )
     @pytest.mark.asyncio
     async def test_downloaded_file_is_owner_only(self, tmp_path):
         with patch(
